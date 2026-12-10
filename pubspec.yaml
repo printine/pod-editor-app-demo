@@ -1,0 +1,44 @@
+name: pod_editor_app_minimal
+description: "Minimal Flutter app that embeds the @printine/pod-editor SDK."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: 4.7.3
+  dio: 5.11.1
+  flutter_screenutil: 5.9.3
+  flutter_svg: 2.1.0
+  webview_flutter: 4.9.0
+  image_picker: 1.1.2
+  url_launcher: 6.3.1
+  dio_cookie_manager: 3.5.0
+  cookie_jar: 4.0.9
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_native_splash: 2.4.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/pod/
+    - assets/pod/assets/
+    - assets/logo.svg
+    - assets/images/
+
+flutter_native_splash:
+  color: "#000000"
+  image: assets/splash/splash_logo_480.png
+  android: true
+  ios: true
+  web: false
+  android_12:
+    color: "#000000"
+    image: assets/splash/splash_android12.png
+    icon_background_color: "#000000"

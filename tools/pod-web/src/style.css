@@ -1,0 +1,31 @@
+/* Theme the editor like the website: override --printine-* variables after the package stylesheet. */
+:root { --printine-primary: #3540a5; }
+html, body, #root { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+/* Keep SDK button states without the WebView's extra touch highlight overlay. */
+html { -webkit-tap-highlight-color: transparent; }
+/* Older Android WebViews ignore dvh; keep the SDK loader viewport-sized. */
+.printine-designer .h-dvh { height: 100vh; height: 100dvh; }
+* { box-sizing: border-box; }
+.easy-preview, .easy-preview body, .easy-preview #root { background: transparent; }
+.easy-preview-stage { position: relative; width: 100%; height: 100%; }
+.easy-preview-pages { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.easy-preview-pages::-webkit-scrollbar { display: none; }
+.easy-preview-page { position: relative; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.easy-preview-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.easy-custom-preview__loading { position: absolute; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; background: white; }
+.easy-custom-preview__loading-image { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; animation: easy-semi-blur-reveal 3s ease-out forwards; }
+.easy-custom-preview__loading-effects { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgb(255 255 255 / 10%); }
+.easy-custom-preview__loading-wand { position: relative; display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; }
+.easy-custom-preview__loading-particle { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); animation: easy-semi-sparkle 1.4s ease-in-out infinite; }
+.easy-custom-preview__loading-icon { color: #8b5cf6; filter: drop-shadow(0 10px 8px rgb(0 0 0 / 4%)) drop-shadow(0 4px 3px rgb(0 0 0 / 10%)); animation: easy-semi-wand-float 1.4s ease-in-out infinite; }
+@keyframes easy-semi-blur-reveal { 0% { filter: blur(22px); } 60% { filter: blur(10px); } 100% { filter: blur(7px); } }
+@keyframes easy-semi-wand-float { 0%, 100% { transform: rotate(-18deg) scale(1) translateY(0); } 50% { transform: rotate(18deg) scale(1.12) translateY(-4px); } }
+@keyframes easy-semi-sparkle { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.2); } 45%, 55% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .printine-designer .animate-step-3 { animation: none !important; opacity: 0 !important; }
+  .printine-designer .animate-step-3:first-child { opacity: 1 !important; }
+  .easy-custom-preview__loading-image { animation: none; filter: blur(7px); }
+  .easy-custom-preview__loading-icon, .easy-custom-preview__loading-particle { animation: none; }
+}
+.capture { position: fixed; width: 800px; height: 800px; left: -10000px; top: 0; pointer-events: none; }
+.easy-move { position: absolute; inset: 0; z-index: 20; background: #fff; touch-action: none; }
